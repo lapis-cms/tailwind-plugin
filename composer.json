@@ -1,0 +1,55 @@
+{
+    "name": "lapis/tailwind",
+    "description": "Tailwind CSS for Lapis CMS: ./lapis tailwind:build with the standalone CLI, no Node.js",
+    "type": "library",
+    "keywords": [
+        "lapis",
+        "lapis-plugin",
+        "tailwind",
+        "tailwindcss",
+        "cms"
+    ],
+    "homepage": "https://lapis-cms.dev",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/lapis-cms/tailwind-plugin/issues",
+        "source": "https://github.com/lapis-cms/tailwind-plugin",
+        "docs": "https://lapis-cms.dev/docs/plugins"
+    },
+    "require": {
+        "php": "^8.5",
+        "lapis/cms": "^1.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.3",
+        "carthage-software/mago": "^1.62"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lapis\\Tailwind\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lapis\\Tailwind\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "format": "mago fmt",
+        "lint": "mago lint",
+        "analyze": "mago analyze",
+        "check": [
+            "mago fmt --check",
+            "@lint",
+            "@analyze",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable"
+}
